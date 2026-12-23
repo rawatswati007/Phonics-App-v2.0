@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7657d5">
+<meta name="description" content="A playful phonics adventure for early readers.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Phonics Adventure World</title>
+<style>
+:root{--ink:#29264b;--purple:#7657d5;--pink:#ff7eae;--yellow:#ffd76b;--mint:#8de4ce;--blue:#8bd5ff;--paper:#fffdf8}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(150deg,#e9e5ff,#fff0f5 55%,#e4f9f3);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;border:0;cursor:pointer}.app{max-width:780px;margin:auto;padding:14px 16px 34px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px}
+.brand{font-weight:950;font-size:clamp(19px,4vw,27px);letter-spacing:-.8px}.brand span{color:var(--purple)}
+.pill{background:#fff;border-radius:99px;padding:9px 13px;font-weight:850;box-shadow:0 4px 0 #ded8f3}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#7657d5,#aa76e8);color:white;border-radius:28px;padding:23px 22px 20px;box-shadow:0 9px 0 #d6c9fa;margin:8px 0 20px}
+.hero:after{content:"✦  ✧  ✦";position:absolute;right:14px;top:14px;font-size:24px;opacity:.65;letter-spacing:9px}
+.hero h1{font-size:clamp(25px,6vw,39px);line-height:1.06;margin:4px 0 8px;max-width:470px}.hero p{margin:0;opacity:.94;font-weight:650}.hero .mascot{font-size:70px;position:absolute;right:20px;bottom:7px;filter:drop-shadow(0 5px 0 #533b9c);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}} @keyframes pop{0%{transform:scale(.7);opacity:0}80%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}} @keyframes wiggle{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.section-head h2{font-size:20px;margin:0}.small{font-size:12px;color:#746f91;font-weight:700}
+.progress{height:10px;border-radius:20px;background:#e9e5f5;overflow:hidden;margin:10px 0 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ff91b9,#ffd66b);border-radius:20px;width:0;transition:width .4s}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chapter{background:#fff;border-radius:21px;padding:14px 13px 13px;text-align:left;box-shadow:0 5px 0 #e5e0f2;min-height:145px;transition:.15s;position:relative;color:var(--ink)}
+.chapter:active,.action:active,.choice:active{transform:translateY(3px);box-shadow:0 2px 0 #ded8ee}
+.chapter .emoji{font-size:35px;display:block;margin-bottom:5px}.chapter b{font-size:15px;display:block}.chapter small{display:block;color:#77718d;margin-top:4px;font-weight:650}.chapter .stars{position:absolute;right:12px;top:12px;color:#f1ae2e;font-size:13px;font-weight:900}
+.chapter.locked{opacity:.58;filter:saturate(.6)}.chapter.locked:after{content:"🔒";position:absolute;right:12px;bottom:12px}
+.panel{background:#fff;border-radius:26px;padding:20px;box-shadow:0 6px 0 #e6e0f2;margin-top:14px}
+.back{background:#eeeafd;color:#6048b0;border-radius:14px;padding:9px 13px;font-weight:850}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.level{border-radius:16px;padding:12px 5px;background:#f3f0ff;color:#6252a1;font-weight:900}.level.active{background:#7657d5;color:white;box-shadow:0 4px 0 #553ba8}
+.rule{background:#fff7d9;border:2px dashed #f1c75a;border-radius:19px;padding:14px;margin:12px 0;font-size:15px;line-height:1.45}
+.rule strong{font-size:18px;color:#684db7}.example{display:inline-block;background:white;border-radius:10px;padding:4px 9px;margin:4px 3px;font-weight:900;color:#d64d88}
+.question{font-size:clamp(20px,5vw,27px);font-weight:950;text-align:center;margin:15px 0 8px}.sub{text-align:center;color:#77718d;font-weight:650;margin:0 0 14px}
+.bigword{text-align:center;font-size:clamp(40px,10vw,60px);font-weight:1000;letter-spacing:2px;color:#7657d5;margin:16px 0;animation:pop .35s}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{background:#f2efff;border-radius:17px;padding:14px 8px;font-size:21px;font-weight:950;color:#51418d;box-shadow:0 4px 0 #ded8f4;min-height:58px}
+.choice.correct{background:#d9f9ed;color:#187c60}.choice.wrong{background:#ffe0e8;color:#a53b63;animation:wiggle .25s}
+.action{display:block;width:100%;background:var(--purple);color:white;border-radius:17px;padding:14px;font-size:17px;font-weight:950;box-shadow:0 5px 0 #523b9f;margin-top:14px}
+.action.alt{background:#ff86ad;box-shadow:0 5px 0 #d45683}.action:disabled{opacity:.5}
+.feedback{text-align:center;font-weight:900;min-height:28px;margin:12px 0 0}.good{color:#15966c}.oops{color:#c14d71}
+.footer{text-align:center;font-size:12px;color:#817b99;margin:22px 0 8px;font-weight:650}
+.hidden{display:none!important}.badge{display:inline-block;background:#fff0bd;color:#8b6413;padding:6px 10px;border-radius:99px;font-weight:900;font-size:12px}
+@media(min-width:620px){.chapter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px 28px 25px}.chapter{min-height:155px}}
+</style>
+</head>
+<body><main class="app">
+<header><div class="brand">🌈 Phonics <span>Adventure</span></div><div class="pill" id="starPill">⭐ 0 stars</div></header>
+<section id="home">
+<div class="hero"><div class="badge">A magical reading quest</div><h1 id="welcome">Hello, Samaira!</h1><p>Let's make words sparkle. Ready, explorer?</p><div class="mascot">🦄</div></div>
+<div class="section-head"><h2>🗺️ Choose your adventure</h2><span class="small" id="progressText">0 of 7 chapters explored</span></div>
+<div class="progress"><i id="progressBar"></i></div>
+<div class="chapter-grid" id="chapters"></div>
+<div class="footer">Grown-up tip: play together, say the sounds aloud and celebrate every try 💜</div>
+</section>
+<section id="lesson" class="hidden">
+<button class="back" id="backBtn">← Adventure map</button>
+<div class="panel">
+<div class="section-head"><h2 id="chapterTitle">Chapter</h2><span class="badge" id="chapterBadge">NEW QUEST</span></div>
+<div class="section-head"><h2>📚 Choose a practice lesson</h2><span class="small" id="lessonCount">0/10 complete</span></div><div class="levels" id="levels"></div>
+<div id="lessonContent"></div>
+<div id="gameArea"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="action hidden" id="nextBtn">Next challenge ✨</button>
+</div>
+</section>
+<div class="footer">Made for curious little readers • Progress stays on this device</div>
+</main>
+<script>
+const chapters=[
+{id:"sounds",name:"Sound Safari",emoji:"🦁",tag:"Letter sounds & blending",rule:"Letters represent sounds. Say each sound, then blend the sounds together to read the word.",examples:["/m/ /a/ /p/ → map","/s/ /u/ /n/ → sun","/sh/ /i/ /p/ → ship"],lessons:[
+["Which word begins with /m/?",["sun","moon","fish","tap"],"moon","Moon begins with /m/.","Which word begins with the m sound? Moon."],
+["Blend /c/ /a/ /t/. Which word?",["cat","cot","cut","cap"],"cat","The sounds blend to make cat.","Blend c a t. Cat."],
+["What is the first sound in fish?",["/f/","/s/","/m/","/t/"],"/f/","Fish begins with /f/.","What is the first sound in fish? F."],
+["Which word ends with /t/?",["map","sun","hat","dog"],"hat","Hat ends with /t/.","Which word ends with t? Hat."],
+["Blend /d/ /o/ /g/.",["dig","dog","dug","dot"],"dog","D-o-g makes dog.","Blend d o g. Dog."],
+["Which word begins with /s/?",["van","sock","jam","leg"],"sock","Sock begins with /s/.","Which word begins with s? Sock."],
+["What is the last sound in map?",["/m/","/a/","/p/","/b/"],"/p/","Map ends with /p/.","What is the last sound in map? P."],
+["Blend /r/ /u/ /n/.",["ran","run","rin","rug"],"run","R-u-n makes run.","Blend r u n. Run."],
+["Which word has three sounds?",["at","me","sun","I"],"sun","Sun has /s/ /u/ /n/.","Which word has three sounds? Sun."],
+["Change /m/ in mat to /s/. What word?",["sat","set","sit","sad"],"sat","Changing the first sound makes sat.","Change m in mat to s. Sat."]]},
+{id:"floss",name:"Floss Forest",emoji:"🦊",tag:"The FLOSS rule",rule:"In many one-syllable words, a short vowel is followed by a doubled final f, l, s or z. There are exceptions and other spelling patterns too.",examples:["ff → puff","ll → bell","ss → miss","zz → buzz"],lessons:[
+["Choose the correct spelling.",["mis","miss","mizz","mish"],"miss","Miss has short i followed by double s.","Choose the correct spelling: miss."],
+["The bee goes b___!",["buz","buzz","bus","buss"],"buzz","Buzz ends with double z.","The bee goes buzz. Buzz."],
+["Which word has double L?",["bel","bell","bellee","bek"],"bell","Bell ends with double l.","Which word has double l? Bell."],
+["Complete: pu__ (air from a balloon)",["puf","puff","puph","puss"],"puff","Puff ends in ff.","The word is puff."],
+["Which word follows the FLOSS pattern?",["hill","kite","ship","duck"],"hill","Hill has short i and double l.","Which word follows FLOSS? Hill."],
+["Choose the correct spelling.",["fiz","fizz","fish","fiss"],"fizz","Fizz ends in double z.","The correct spelling is fizz."],
+["Complete: dre__ (a piece of clothing)",["dres","dress","drez","dreck"],"dress","Dress ends in double s.","The word is dress."],
+["Which word has double F?",["cliff","clif","clift","cliss"],"cliff","Cliff ends in ff.","Which word has double f? Cliff."],
+["Complete: mi__ (not found)",["mis","miss","mizz","mit"],"miss","Miss has double s.","The word is miss."],
+["Which is spelled correctly?",["stuff","stuf","stuph","stuss"],"stuff","Stuff ends with ff.","The word is stuff."]]},
+{id:"ck",name:"CK Castle",emoji:"🏰",tag:"The CK rule",rule:"After a short vowel in a one-syllable word, the /k/ sound at the end is often spelled ck. Not every /k/ sound uses ck.",examples:["back • neck • sick • rock • duck","cake and bike use a different pattern"],lessons:[
+["Which word uses ck after a short vowel?",["cake","duck","bike","sun"],"duck","Duck has short u followed by ck.","Which word uses c k? Duck."],
+["Complete: ba__",["bak","back","bake","bat"],"back","Back has short a then ck.","The word is back."],
+["Which word has short e plus ck?",["neck","need","name","net"],"neck","Neck has short e and final ck.","Which word has short e plus c k? Neck."],
+["Complete: si__ (not well)",["sik","sick","site","sip"],"sick","Sick ends with ck after short i.","The word is sick."],
+["Which word has short o plus ck?",["soak","sock","soap","so"],"sock","Sock has short o then ck.","Which word has short o plus c k? Sock."],
+["Complete: ro__ (a stone)",["rok","rock","robe","rot"],"rock","Rock has short o followed by ck.","The word is rock."],
+["Which word has short u plus ck?",["cube","cute","luck","use"],"luck","Luck has short u and final ck.","Which word has short u plus c k? Luck."],
+["Choose the correct spelling.",["peck","pek","peek","peak"],"peck","Peck has short e and ck.","The correct spelling is peck."],
+["Which word does NOT use ck?",["pack","tuck","milk","neck"],"milk","Milk ends with lk, not ck.","Which word does not use c k? Milk."],
+["Complete: clo__ (timepiece)",["clok","clock","cloak","clot"],"clock","Clock has short o and ck.","The word is clock."]]},
+{id:"magic",name:"Magic E Kingdom",emoji:"🪄",tag:"Silent E",rule:"A final silent e often makes the earlier vowel say its long name: cap/cape, kit/kite. This is a common pattern, not a rule for every word.",examples:["cap → cape","kit → kite","hop → hope","cub → cube"],lessons:[
+["Add magic e: hop becomes…",["hope","hopp","hopes","hip"],"hope","The final e makes o long.","Hop becomes hope."],
+["Which word has a long i sound?",["kit","kite","sit","fin"],"kite","The e makes i say its name.","Which word has long i? Kite."],
+["Complete: cap → ca__",["cap","cape","capp","cope"],"cape","Silent e changes short a to long a.","Cap becomes cape."],
+["Which pair shows magic e?",["hop / hope","hot / hat","sit / sat","cat / cot"],"hop / hope","The final e changes the vowel sound.","Hop and hope show magic e."],
+["Add silent e: cub becomes…",["cube","cubb","cubed","cob"],"cube","The e makes u long.","Cub becomes cube."],
+["Which word has a long a sound?",["mad","made","map","man"],"made","The final e makes a long.","Which word has long a? Made."],
+["Choose the word with long o.",["hop","hope","hot","mop"],"hope","Hope has the long o sound.","The word with long o is hope."],
+["Complete: pin → pi__",["pin","pine","pink","pit"],"pine","Silent e makes i long.","Pin becomes pine."],
+["Which word is the magic-e partner of not?",["note","nut","net","night"],"note","Not becomes note.","The magic e partner of not is note."],
+["Which word has silent e?",["these","them","then","thin"],"these","The final e is silent in these.","Which word has silent e? These."]]},
+{id:"vowels",name:"Vowel Valley",emoji:"🌋",tag:"Short & long vowels",rule:"The vowels are a, e, i, o, u. They can make short or long sounds. Listen to the vowel in each word.",examples:["ă apple • ĕ egg • ĭ insect","ŏ octopus • ŭ umbrella"],lessons:[
+["Which word has short e?",["bed","bike","cake","home"],"bed","Bed has the short e sound.","Which word has short e? Bed."],
+["Which word has short a?",["cat","cake","rain","day"],"cat","Cat has short a.","Which word has short a? Cat."],
+["Which word has short i?",["sit","site","seed","soap"],"sit","Sit has short i.","Which word has short i? Sit."],
+["Which word has short o?",["hot","hope","boat","go"],"hot","Hot has short o.","Which word has short o? Hot."],
+["Which word has short u?",["cup","cute","cube","use"],"cup","Cup has short u.","Which word has short u? Cup."],
+["Which word has long e?",["red","tree","pet","ten"],"tree","Tree has long e.","Which word has long e? Tree."],
+["Which word has long a?",["map","rain","man","sad"],"rain","Rain has a long a sound.","Which word has long a? Rain."],
+["Which word has long o?",["sock","boat","hot","rock"],"boat","Boat has a long o sound.","Which word has long o? Boat."],
+["Which word has long i?",["fish","time","sit","milk"],"time","Time has a long i sound.","Which word has long i? Time."],
+["Which word has long u?",["sun","cube","cup","bus"],"cube","Cube has a long u sound.","Which word has long u? Cube."]]},
+{id:"digraphs",name:"Digraph Dragonland",emoji:"🐉",tag:"SH, CH, TH, WH, PH",rule:"A digraph is a pair of letters that work together to represent one sound. In a blend, each letter keeps its own sound.",examples:["sh → ship • ch → chin","th → thin • wh → when • ph → phone"],lessons:[
+["Which word starts with /sh/?",["ship","chip","thin","when"],"ship","SH makes /sh/ in ship.","Which word starts with sh? Ship."],
+["Which word starts with /ch/?",["shop","chin","thin","phone"],"chin","CH makes /ch/ in chin.","Which word starts with ch? Chin."],
+["Which word begins with /th/?",["thin","ship","chat","when"],"thin","TH makes the first sound in thin.","Which word begins with th? Thin."],
+["Which word begins with /wh/?",["when","then","chin","ship"],"when","WH begins when.","Which word begins with wh? When."],
+["Which word uses ph for /f/?",["phone","shop","chin","thin"],"phone","PH represents /f/ in phone.","Which word uses p h for f? Phone."],
+["Complete: fi__ (a sea animal)",["sh","ch","th","wh"],"sh","Fish ends with sh.","The word is fish."],
+["Complete: lun__ (a meal)",["ch","sh","th","ph"],"ch","Lunch ends with ch.","The word is lunch."],
+["Which word has th at the end?",["bath","back","bell","bike"],"bath","Bath ends with th.","Which word ends with th? Bath."],
+["Which word starts with /sh/?",["shell","chair","wheel","phone"],"shell","Shell begins with sh.","Which word starts with sh? Shell."],
+["Choose the word with /ch/ in the middle.",["teacher","ship","thin","when"],"teacher","Teacher has the /ch/ sound in the middle.","The word with ch in the middle is teacher."]]},
+{id:"boss",name:"Word Wizard Arena",emoji:"🐲",tag:"Mixed-rule challenge",rule:"Use the phonics patterns you have practised. Look at the vowel, listen to the sounds and check the word ending.",examples:["FLOSS • CK • silent e • vowels • digraphs"],lessons:[
+["Which word follows the FLOSS pattern?",["bell","cake","ship","sun"],"bell","Bell has short e and double l.","Which word follows FLOSS? Bell."],
+["Which word uses ck?",["duck","dune","duty","dusk"],"duck","Duck has short u followed by ck.","Which word uses c k? Duck."],
+["Which word has silent e?",["kite","kit","kiss","king"],"kite","The final e makes i long.","Which word has silent e? Kite."],
+["Which word begins with a digraph?",["ship","stop","frog","clap"],"ship","SH is a digraph: two letters, one sound.","Which word begins with a digraph? Ship."],
+["Which word has short a?",["cat","cape","rain","day"],"cat","Cat has short a.","Which word has short a? Cat."],
+["Choose the correct spelling.",["fizz","fiz","phiz","fith"],"fizz","Fizz ends in double z.","The correct spelling is fizz."],
+["Which pair shows short-to-long vowel change?",["cap / cape","cat / cot","sun / son","ship / shop"],"cap / cape","The silent e changes cap to cape.","Which pair shows magic e? Cap and cape."],
+["Which word ends with ck?",["neck","need","nest","net"],"neck","Neck ends in ck after a short vowel.","Which word ends with c k? Neck."],
+["Which word has /th/?",["thin","fin","chin","shin"],"thin","TH represents the first sound in thin.","Which word has th? Thin."],
+["Read the word: /b/ /u/ /z/",["bus","buzz","bash","bees"],"buzz","Buzz uses double z after a short vowel.","Blend b u z. Buzz."]]}];
+let stars=Number(localStorage.getItem("paw-stars")||0), done=JSON.parse(localStorage.getItem("paw-done")||"{}"), current=null, lessonIndex=0, answered=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("paw-stars",stars);localStorage.setItem("paw-done",JSON.stringify(done));}
+function say(t){try{if(window.AndroidSpeech&&typeof AndroidSpeech.speak==="function"){AndroidSpeech.speak(String(t));return;}if("speechSynthesis" in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(String(t));u.lang="en-GB";u.rate=.78;u.pitch=1.08;speechSynthesis.speak(u);}}catch(e){console.log("Speech unavailable",e);}}
+function updateTop(){$("starPill").textContent="⭐ "+stars+" stars";let n=Object.keys(done).filter(k=>done[k]>=10).length;$("progressText").textContent=n+" of 7 chapters mastered";$("progressBar").style.width=(n/7*100)+"%";}
+function renderHome(){$("home").classList.remove("hidden");$("lesson").classList.add("hidden");updateTop();$("chapters").innerHTML=chapters.map(c=>`<button class="chapter" data-id="${c.id}"><span class="stars">${done[c.id]||0}/10 ⭐</span><span class="emoji">${c.emoji}</span><b>${c.name}</b><small>${c.tag}</small></button>`).join("");document.querySelectorAll(".chapter").forEach(b=>b.onclick=()=>openChapter(b.dataset.id));}
+function openChapter(id){current=chapters.find(c=>c.id===id);lessonIndex=0;$("home").classList.add("hidden");$("lesson").classList.remove("hidden");$("chapterTitle").textContent=current.emoji+" "+current.name;$("chapterBadge").textContent=current.tag;renderLesson();}
+function renderLesson(){answered=false;$("feedback").textContent="";$("nextBtn").classList.add("hidden");$("lessonCount").textContent=(done[current.id]||0)+"/10 complete";$("levels").innerHTML=current.lessons.map((x,i)=>`<button class="level ${i===lessonIndex?"active":""}" data-lesson="${i}">LESSON ${i+1}</button>`).join("");document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{lessonIndex=Number(b.dataset.lesson);renderLesson();});let d=current.lessons[lessonIndex];$("lessonContent").innerHTML=`<div class="rule"><strong>✨ ${current.name}</strong><br>${current.rule}<br>${current.examples.map(x=>`<span class="example">${x}</span>`).join("")}<p style="margin:8px 0 0">Lesson ${lessonIndex+1} of 10 — listen, think and try!</p></div>`;$("gameArea").innerHTML=`<div class="question">${d[0]}</div><p class="sub">Tap 🔊 to hear the question, then choose your answer.</p><button class="action alt" id="listen">🔊 Hear it</button><div class="choices">${d[1].map(o=>`<button class="choice">${o}</button>`).join("")}</div>`;$("listen").onclick=()=>say(d[4]);document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>check(b,d[2],d[3]));}
+function playEffect(kind){try{if(window.AndroidSpeech&&typeof AndroidSpeech.effect==="function")AndroidSpeech.effect(kind);}catch(e){}}
+function check(btn,a,why){if(answered)return;if(btn.textContent===a){playEffect("correct");btn.classList.add("correct");answered=true;stars++;let count=done[current.id]||0;if(count<10)done[current.id]=count+1;save();updateTop();$("feedback").className="feedback good";$("feedback").textContent="🎉 Brilliant! "+why;$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=lessonIndex===9?"Back to adventure map 🗺️":"Next lesson ➜";say("Wonderful! "+why);}else{playEffect("wrong");btn.classList.add("wrong");$("feedback").className="feedback oops";$("feedback").textContent="💛 Good try! Listen again and have another go.";say("Good try. Listen and try again.");}}
+$("nextBtn").onclick=()=>{if(lessonIndex===9){renderHome();}else{lessonIndex++;renderLesson();}};$("backBtn").onclick=renderHome;$("welcome").textContent="Hello, Samaira!";renderHome();
+</script></body></html>
